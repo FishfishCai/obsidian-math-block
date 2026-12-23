@@ -262,10 +262,10 @@ describe("Reading view", () => {
   });
 
   it("keeps the text that follows a block in the same section", async () => {
-    const text = "::: note\nabc\n:::\nafter";
+    const text = "::: remark\nabc\n:::\nafter";
     const { done } = render({ text, lineStart: 0, lineEnd: 3 });
     await done;
-    expect(renderedBlocks()).toEqual(["note null"]);
+    expect(renderedBlocks()).toEqual(["remark null"]);
     expect(renderedMarkdown()).toEqual(["\nafter"]);
   });
 
@@ -500,7 +500,7 @@ describe("Live Preview state", () => {
   it("keeps multiple block decorations in source order", () => {
     const { state } = setup();
     const updated = state.update({
-      changes: { from: state.doc.length, insert: "\n\n::: note\nxyz\n:::" },
+      changes: { from: state.doc.length, insert: "\n\n::: remark\nxyz\n:::" },
     }).state;
     expect(widgets(updated)).toHaveLength(2);
   });

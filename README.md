@@ -39,7 +39,7 @@ Use **Add block type** to add a row and the trash icon to delete one.
 | lemma | Times New Roman · B | Times New Roman · I | Yes |
 | corollary | Times New Roman · B | Times New Roman · I | Yes |
 | example | Times New Roman · B | Times New Roman | No |
-| note | Times New Roman · B | Times New Roman | No |
+| remark | Times New Roman · B | Times New Roman | No |
 
 ## Default block types
 
@@ -67,9 +67,9 @@ mno.
 pqr.
 ::: ^example-f
 
-::: note:G
+::: remark:G
 stu.
-::: ^note-g
+::: ^remark-g
 
 ## Installation
 

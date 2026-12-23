@@ -124,7 +124,7 @@ describe("previewBlockForSection", () => {
     "body",
     "::: ^target",
     "",
-    "::: note",
+    "::: remark",
     "other",
     "::: ^other",
     "",
@@ -153,7 +153,7 @@ describe("previewBlockForSection", () => {
   });
 
   it("keeps a heading section that ends with a block", () => {
-    const section = "# Heading\n\n::: note\nother\n::: ^other";
+    const section = "# Heading\n\n::: remark\nother\n::: ^other";
     expect(previewBlockForSection(section, blocks)).toBeNull();
   });
 

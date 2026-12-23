@@ -16,9 +16,13 @@ function labelStem(block: ParsedBlock): string | null {
   return label || null;
 }
 
+// Obsidian ignores case in block IDs, and new IDs are lowercase.
 export function collectBlockIds(markdown: string): Set<string> {
   return new Set(
-    Array.from(markdown.matchAll(blockIdPattern), (match) => match[1]!),
+    Array.from(
+      markdown.matchAll(blockIdPattern),
+      (match) => match[1]!.toLowerCase(),
+    ),
   );
 }
 

@@ -50,6 +50,14 @@ describe("reference IDs", () => {
     );
   });
 
+  it("avoids an ID that differs only in case", () => {
+    const markdown = "Paragraph ^Spectral\n\n::: theorem:Spectral\nbody\n:::";
+    expect(createUniqueBlockId(
+      firstBlock(markdown),
+      collectBlockIds(markdown),
+    )).toBe("spectral-2");
+  });
+
   it("uses a generated suffix when a label has no Latin ID characters", () => {
     const block = firstBlock([
       "::: theorem:谱定理",

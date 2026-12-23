@@ -59,7 +59,7 @@ export const DEFAULT_BLOCK_DEFINITIONS: readonly BlockDefinition[] = [
   definition("lemma", "bold", "italic", true),
   definition("corollary", "bold", "italic", true),
   definition("example", "bold", "roman", false),
-  definition("note", "bold", "roman", false),
+  definition("remark", "bold", "roman", false),
 ];
 
 export const BLOCK_TYPE_PATTERN = /^[a-z][a-z0-9-]*$/;

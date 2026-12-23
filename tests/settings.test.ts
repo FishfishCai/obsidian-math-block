@@ -15,11 +15,18 @@ const axiom = {
 };
 
 describe("settings", () => {
-  it("starts with seven default definitions", () => {
-    const settings = parseSettings(null);
-    expect(settings.blocks).toHaveLength(7);
-    expect(settings.blocks.filter((block) => block.numbered)).toHaveLength(5);
-    expect(settings.blocks[0]?.type).toBe("definition");
+  it("starts with the default definitions", () => {
+    const { blocks } = parseSettings(null);
+    expect(blocks.map((block) => block.type)).toEqual([
+      "definition",
+      "theorem",
+      "proposition",
+      "lemma",
+      "corollary",
+      "example",
+      "remark",
+    ]);
+    expect(blocks.filter((block) => block.numbered)).toHaveLength(5);
   });
 
   it("keeps stored definitions", () => {
